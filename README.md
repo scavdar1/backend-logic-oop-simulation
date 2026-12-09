@@ -1,23 +1,24 @@
-# Backend Logic & OOP Simulation Engine 🌲
+# Doğa Kahramanı – Simulation Logic (C# / OOP)
 
-## 🎯 Overview
-This project showcases the core backend logic of an **Educational Simulation System (Doğa Kahramanı)**. It focuses on clean code, architectural patterns, and efficient state management using **C#** and **Object-Oriented Programming (OOP)**.
+This repository contains a simplified excerpt of the backend logic behind **Doğa Kahramanı** ("Nature Hero"), an educational game about protecting the natural environment. It shows how the game's living things (entities) are modelled with object-oriented programming in C#.
 
-## 🚀 Key Technical Features
-- **OOP Architecture:** Extensive use of **Inheritance, Abstraction, and Polymorphism** to create a scalable entity system.
-- **State Management:** Decoupled logic for environmental simulation, allowing for complex interactions between system components.
-- **Data Persistence Logic:** Implementation of modular save/load interfaces (simulated) to handle user progress.
-- **Instructional Design Integration:** Backend rules are aligned with pedagogical goals to ensure accurate ecological simulation.
+## What the code does
 
-## 🛠 Tech Stack
-- **Language:** C#
-- **Patterns:** Singleton (Manager), Factory Pattern (Entity Creation)
-- **Environment:** .NET Core / Unity Engine Compatibility
+- **`BaseEntity.cs`** – an abstract base class for every entity in the simulation. Each entity has an `Id`, a `Name` and `HealthPoints`. Subclasses must implement `UpdateState()`, and all entities share a `Heal()` method.
+- **`SimulationManager.cs`** – keeps the list of entities and runs the simulation:
+  - `Tick()` calls `UpdateState()` on every entity once per simulation step.
+  - `ProcessEcologicalBalance()` finds entities whose health has dropped below 20 and heals them, modelling how the ecosystem recovers.
 
-## 📂 Project Structure
-- `BaseEntity.cs`: Abstract base for all simulated objects.
-- `SimulationManager.cs`: Centralized controller for processing system logic and entity states.
-- `IDataPersistence.cs`: Interface for handling backend data storage.
+## Concepts used
+
+- Abstraction and inheritance (abstract base class, abstract method)
+- Polymorphism (`UpdateState()` behaves differently for each entity type)
+- Encapsulation (`HealthPoints` can only be changed inside the class hierarchy)
+- LINQ for filtering entities
+
+## Note
+
+This is a small, standalone excerpt for illustrating the design; it does not include the full game, its user interface or its content.
 
 ---
-*Developed by Şeyma Çavdar | Boğaziçi University*
+Şeyma Çavdar · Boğaziçi University, Computer Education & Instructional Technology
